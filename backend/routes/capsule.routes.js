@@ -1,0 +1,10 @@
+import express from 'express';
+import { createCapsule, getCapsules, openCapsule, deleteCapsule } from '../controllers/capsule.controller.js';
+import { protect } from '../middleware/auth.middleware.js';
+const router = express.Router();
+router.use(protect);
+router.post('/', createCapsule);
+router.get('/', getCapsules);
+router.post('/:id/open', openCapsule);
+router.delete('/:id', deleteCapsule);
+export default router;
